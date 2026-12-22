@@ -1,0 +1,153 @@
+body {
+  box-sizing: border-box;
+  color: cadetblue;
+}
+
+header {
+  background-color: #0776e5;
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+header .logo img {
+  height: 70; /* Ajusta este valor según el tamaño que quieras */
+  width: 150px; /* Mantiene la proporción original sin deformar la imagen */
+  padding: 0 10px;
+}
+
+header nav ul {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  padding: 10px;
+  list-style: none;
+}
+
+header nav ul li a {
+  text-decoration: none;
+  color: #fff;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  padding: 10px;
+  font-weight: bold;
+}
+
+.accordion button {
+  font-weight: bold;
+  background-color: #fba47c;
+}
+
+#carouselExampleControls {
+  max-width: 900px;
+  margin: 0 auto;
+}
+#carouselExampleControls .carousel-item img {
+  max-width: 100%;
+  margin: 0 auto;
+  height: 350px;
+  object-fit: cover;
+}
+/*estilos pagina contacto*/
+.body-fondo {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)),
+    url(./img/origami.jpg); /*linear-gradient crea opacidad sin afectar los textos del body como lo haria la propiedad de opacity*/
+  background-size: cover; /* escala la imagen de fondo para cubrir todo el espacio disponible del contenedor (ancho y alto), manteniendo sus proporciones originales sin deformarla.*/
+  background-position: center; /*centra la imagen*/
+  background-repeat: no-repeat; /*hace que la imagen no se repita*/
+  background-attachment: fixed; /* Evita que el fondo y el degradado se corten abajo
+• Ancla tanto la imagen como el linear-gradient blanco al marco de la ventana del navegador.
+• Elimina cualquier corte o franja sin opacidad en la parte inferior si el contenido supera la altura inicial (min-height: 100vh).
+ */
+}
+
+.llamada-form {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start; /* Alinea ambos bloques arriba */
+  gap: 40px; /* Espacio de separación entre el texto y el formulario */
+  padding: 20px;
+}
+
+.llamada-accion,
+.formulario {
+  flex: 1; /* divide todo el espacio disponible en partes iguales entre la cantidad de 
+  elementos. Resume 3 propiedades de flexbox: 
+• flex-grow: 1: Le dice al elemento que puede crecer para ocupar el espacio vacío que sobre en el contenedor.
+• flex-shrink: 1: Le permite encogerse si falta espacio.
+• flex-basis: 0%: Ignora el tamaño inicial del contenido de cada caja y empieza a repartir el ancho desde cero.
+es mejor que usar width:50% porque este sumaria 50% + 50% + 40px gap lo que desbordaria el contenedor, el flex 1
+resta el gap del espacio disponible.
+  */
+  display: flex;
+  flex-direction: column;
+}
+
+.redes {
+  h2 {
+    text-align: center;
+    margin-top: 100px; /* Espacio arriba para separarlo del botón Enviar */
+    margin-bottom: 20px;
+    font-weight: bold;
+  }
+
+  .logos-redes {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+  }
+  .fb,
+  .insta {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+  }
+  .fb img,
+  .insta img {
+    width: 80px;
+    height: auto;
+  }
+}
+
+/*DIFERENCIAS ENTRE ESTRUCTURAS DE MEDIA QUERIES*/
+/*@media screen and (...) aplica los estilos únicamente en pantallas (celulares, tabletas, monitores), mientras que @media (...) sin screen aplica los estilos a todos los dispositivos, incluyendo cuando alguien imprime la página (print).
+
+1. Diferencia técnica directa
+
+• @media screen and (max-width: 450px): Le indica al navegador que evalúe dos condiciones: que el medio sea una pantalla (screen) Y (and) que el ancho máximo sea 450px. Si el usuario presiona Ctrl + P para imprimir o guardar la página en PDF, esta regla se ignora.
+• @media (max-width: 450px): Al omitir screen and, CSS asume por defecto all (todos los tipos de medios: pantallas, impresoras, lectores de pantalla, etc.).
+
+2. ¿Cuál conviene usar hoy en día?
+
+En desarrollo web moderno se suele escribir @media (max-width: 450px) porque es más corto y limpio, a menos que tengas hojas de estilo específicas para impresión (@media print) y quieras evitar que tus reglas de diseño móvil afecten la versión impresa.
+*/
+
+.menu-movile {
+  display: none;
+}
+/*Tablet*/
+@media (max-width: 1024px) {
+  .llamada-form {
+    flex-direction: column;
+    align-items: stretch; /* Hace que ambos bloques ocupen todo el ancho disponible */
+  }
+}
+
+/*Celular*/
+@media (max-width: 450px) {
+  .menu-escritorio {
+    display: none;
+  }
+
+  .menu-movile {
+    display: block;
+  }
+  .logos-redes {
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+}
