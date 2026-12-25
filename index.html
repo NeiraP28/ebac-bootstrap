@@ -14,7 +14,7 @@
 
     <title>Inicio</title>
   </head>
-  <body>
+  <body class="body-fondo">
     <header>
       <a href="#logo" class="logo">
         <img
@@ -25,7 +25,7 @@
       <nav>
         <ul>
           <li><a href="index.html">Inicio</a></li>
-          <li><a href="index.html#Servicios">Servicios</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
           <li><a href="contacto.html">Contacto</a></li>
         </ul>
       </nav>
@@ -46,6 +46,7 @@
             >
               Pensiones
             </button>
+            <!--agregue collapsed dentro de la clase para quitar el fondo azul de estado abierto-->
           </h2>
           <div
             id="collapseOne"
@@ -53,6 +54,7 @@
             aria-labelledby="headingOne"
             data-bs-parent="#accordionExample"
           >
+            <!--quite atributo show de la clase para evitar que el boton este abierto hasta que el usuario lo haga manualmente-->
             <div class="accordion-body">
               <strong
                 >Lugares adecuados para las necesidades de tu mascota.</strong
